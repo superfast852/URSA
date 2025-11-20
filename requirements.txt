@@ -1,0 +1,16 @@
+foxglove-sdk
+numpy
+cupy
+matplotlib
+opencv-python
+numba
+msgpack
+pillow
+pyserial
+pyrplidar
+git+https://github.com/LiamBindle/PyVESC
+colorlog
+evdev
+foxglove-sdk
+
+# All the ros stuff if you're mapping

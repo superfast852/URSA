@@ -1,0 +1,82 @@
+slam_toolbox:
+  ros__parameters:
+
+    # --------------------------------------
+    # Solver & Plugin
+    # --------------------------------------
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+
+    # --------------------------------------
+    # Frames & Topics
+    # --------------------------------------
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    mode: mapping # Use 'localization' if loading a saved map
+
+    # --------------------------------------
+    # RPLidar A2 Specifics
+    # --------------------------------------
+    # A2 max range is ~12m. We cap slightly lower to reduce noise.
+    max_laser_range: 12.0
+    # A2 min range is ~0.2m.
+    minimum_time_interval: 0.1
+
+    # --------------------------------------
+    # Robot Dynamics (F1Tenth)
+    # --------------------------------------
+    # Update map if moved 0.1m or rotated 0.1 rads.
+    # F1Tenth moves fast; if these are too high, map updates lag.
+    minimum_travel_distance: 0.5
+    minimum_travel_heading: 0.5
+
+    # Transform buffer: F1Tenth can have slight latency, allow 30s buffer
+    tf_buffer_duration: 30.0
+    # Publish map->odom transform at 20Hz (smooth visualization)
+    transform_publish_period: 0.05
+    map_update_interval: 1.0 # Update map grid every second
+
+    # --------------------------------------
+    # Mapping Precision (Rectangular Floor)
+    # --------------------------------------
+    resolution: 0.05 # 5cm grid cells (standard for indoor)
+
+    # Scan Matching Parameters
+    # Higher 'search_space' helps if wheel odom slips during drifting
+    link_match_minimum_response_fine: 0.05
+    link_scan_maximum_distance: 2.0
+    loop_search_maximum_distance: 3.0
+    do_loop_closing: true
+    loop_match_minimum_chain_size: 3
+    loop_match_maximum_variance_coarse: 9.0
+    loop_match_minimum_response_coarse: 0.20
+    loop_match_minimum_response_fine: 0.45
+
+    # --------------------------------------
+    # Correlation (The "Snap" strength)
+    # --------------------------------------
+    # Correlation search space dimensions
+    correlation_search_space_dimension: 1.0
+    correlation_search_space_resolution: 0.05
+    correlation_search_space_smear_deviation: 0.15
+
+    # --------------------------------------
+    # Loop Closure
+    # --------------------------------------
+    loop_search_space_dimension: 8.0
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+    # --------------------------------------
+    # Scan Trimming
+    # --------------------------------------
+    # If your F1Tenth has parts of the chassis visible to the lidar,
+    # set range_min higher in your Python node, not here.
+    use_scan_matching: true
+    use_scan_barycenter: true
